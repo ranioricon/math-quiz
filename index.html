@@ -750,14 +750,22 @@ function play(name){
 const SS=window.speechSynthesis||null;let VO=SS?SS.getVoices():[];let warned=false;
 if(SS){const lv=()=>{VO=SS.getVoices()};if(SS.addEventListener)SS.addEventListener("voiceschanged",lv);else SS.onvoiceschanged=lv}
 const voiceHe=()=>VO.find(v=>/^(he|iw)\b/i.test((v.lang||"").replace("_","-")));
-const talking=()=>!!SS&&(SS.speaking||SS.pending);
+// "is something being spoken": tracked by the game itself, not by speechSynthesis.speaking, which on some devices
+// (Android especially) stays true after the speech ends, so the stopwatch stayed paused and the next question waited.
+// It ends when the last part ends, and at the latest after an estimate of the speaking time (15 seconds at most).
+let talkUntil=0,talkId=0;
+const talking=()=>performance.now()<talkUntil;
+function hush(){if(SS)SS.cancel();talkUntil=0;talkId++;$("spk").classList.remove("on");setTimeout(syncClock,0)}
 // parts: [[text,isTheExercise],...], spoken one after another; the yellow speaker glows while the exercise is said
 function speak(parts){
  if(!SS){if(!warned){warned=true;toast(t.noTts)}return}
- SS.cancel();
- parts=parts.filter(p=>p&&p[0]);
- parts.forEach(([text,ex])=>{const u=new SpeechSynthesisUtterance(text);u.lang="he-IL";const v=voiceHe();if(v)u.voice=v;u.rate=.95;
-  u.onstart=()=>{$("spk").classList.toggle("on",!!ex)};u.onend=u.onerror=()=>{$("spk").classList.remove("on");setTimeout(syncClock,0)};SS.speak(u)});
+ hush();
+ parts=parts.filter(p=>p&&p[0]);if(!parts.length)return;
+ const id=talkId;talkUntil=performance.now()+Math.min(15000,parts.reduce((n,[x])=>n+700+String(x).length*100,0));
+ setTimeout(()=>{if(id===talkId)syncClock()},talkUntil-performance.now()+20);
+ parts.forEach(([text,ex],k)=>{const u=new SpeechSynthesisUtterance(text);u.lang="he-IL";const v=voiceHe();if(v)u.voice=v;u.rate=.95;
+  u.onstart=()=>{if(id===talkId)$("spk").classList.toggle("on",!!ex)};
+  u.onend=u.onerror=()=>{if(id!==talkId)return;$("spk").classList.remove("on");if(k===parts.length-1)talkUntil=0;setTimeout(syncClock,0)};SS.speak(u)});
  setTimeout(syncClock,0);
  if(VO.length&&!warned&&!voiceHe()){warned=true;toast(t.noVoice+t.voiceHow())}
 }
@@ -770,13 +778,13 @@ function sayQuestion(){
 }
 // after an answer: the whole exercise with its answer (silenced by the sound button); with read-aloud on, the tip too
 function sayResult(f,ok){if(opt.sound||opt.tts)speak([[sayEx(f)+t.equals+f.ans,true],!ok&&opt.tts?[spoken(t.tip+tipOf(f)),false]:null])}
-function setTts(on){opt.tts=on;save();drawHome();if(!on){if(SS)SS.cancel();return}speak([[t.ttsIsOn,false]])}
+function setTts(on){opt.tts=on;save();drawHome();if(!on){hush();return}speak([[t.ttsIsOn,false]])}
 function toast(msg){$("toastT").textContent=msg;$("toast").classList.remove("hide");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.add("hide"),15000)}
 let S=null;
 const screen=()=>document.body.dataset.s;
 function show(s){
  if(S)clearTimeout(S.t);
- if(SS)SS.cancel();
+ hush();
  document.querySelectorAll(".flyer").forEach(e=>e.remove());
  document.body.dataset.s=s;window.scrollTo({top:0});if(swNew)setTimeout(swReload,0);
  syncClock();
@@ -1225,7 +1233,7 @@ document.addEventListener("click",e=>{
  else if(q("#hsHome"))openBoard();
  else if(q("#sayQ"))sayQuestion();
  else if(q("#spk")){if(S&&screen()==="play")sayFact(S.qs[S.v])}
- else if(q("#snd")){opt.sound=!opt.sound;save();drawHome();if(opt.sound)play("ok");else if(SS)SS.cancel()}
+ else if(q("#snd")){opt.sound=!opt.sound;save();drawHome();if(opt.sound)play("ok");else hush()}
  else if(x=q("#ans .opt"))answer(+x.dataset.i);
  else if(q("[data-help]"))useHelp();
  else if(x=q(".rc")){if(S&&screen()==="play"){const v=+x.dataset.v;view(v);sayFact(S.qs[v])}}
