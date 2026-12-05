@@ -1,5 +1,5 @@
 // Math Quiz – offline support. Bump V when you upload a new version.
-const V = "math-v3";
+const V = "math-v4";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const CDN = /^fonts\.(googleapis|gstatic)\.com$/;
 
