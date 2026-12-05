@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .en{direction:ltr;unicode-bidi:isolate}
 .wrap{max-width:820px;margin:0 auto;padding-inline:max(4vw,16px)}
 [data-v]{display:none}
-body[data-s=home] [data-v~=home],body[data-s=play] [data-v~=play],body[data-s=end] [data-v~=end],body[data-s=learn] [data-v~=learn],body[data-s=manage] [data-v~=manage]{display:block}
+body[data-s=home] [data-v~=home],body[data-s=play] [data-v~=play],body[data-s=end] [data-v~=end],body[data-s=learn] [data-v~=learn],body[data-s=manage] [data-v~=manage],body[data-s=chal] [data-v~=chal],body[data-s=cmp] [data-v~=cmp]{display:block}
 
 /* sky */
 .sky{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,var(--sky1),var(--sky2) 55%,var(--sky3));padding-top:14px}
@@ -378,6 +378,59 @@ body.wide .strip-wrap{display:none}
 .mcard h3{font:400 24px/1.2 "Secular One",Rubik,sans-serif;margin:0 0 10px}
 .mcard p{margin:0 0 12px;text-align:start}
 #blast{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+/* challenge a friend by link: the end-screen button, the invitation screen, the comparison screen, the share box */
+:root{--pa:#2563eb;--pb:#ea6a0c}
+.btn.chb{background:#7c3aed;color:#fff;box-shadow:0 5px 0 #5b21b6}.btn.chb:hover{box-shadow:0 7px 0 #5b21b6}.btn.chb:active{box-shadow:0 2px 0 #5b21b6}
+.chead{text-align:center;padding:4px 0 calc(clamp(24px,3vw,36px) + 8px)}
+@media(max-width:600px){.chead{padding-bottom:calc(clamp(24px,3vw,36px) + 16px)}}
+.chead .cup{width:clamp(52px,7vw,72px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 8px 14px rgba(0,10,60,.3))}
+.chead h1{font-size:clamp(28px,4.4vw,42px);margin-top:4px}
+.chead .sub{margin-top:4px;font-size:clamp(15px,2vw,18px)}
+.chead .sub b{font-weight:800}
+.chp{max-width:460px;margin:14px auto 0;text-align:center}
+.chp .info{margin:0 0 12px;color:var(--mute);font-size:15px}
+.chp form{text-align:start}
+.chp label{display:block;font-size:14px;color:var(--mute);margin:0 0 4px}
+.chp input{width:100%;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--tile);color:var(--ink);font:inherit;font-size:17px}
+.chp .btn{width:100%;margin-top:12px}
+.chp .rules{margin:14px 0 0;font-size:13px;color:var(--mute)}
+body[data-s=chal] .hill,body[data-s=cmp] .hill{height:clamp(24px,3vw,36px)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;max-width:620px;margin:6px auto 14px}
+.vs .vsx{font:400 22px/1 "Secular One",Rubik,sans-serif;color:var(--mute)}
+.pc{position:relative;border:3px solid var(--c);border-radius:18px;padding:10px 12px;background:var(--tile);text-align:center;box-shadow:0 4px 0 var(--c)}
+.pc.pa{--c:var(--pa)}.pc.pb{--c:var(--pb)}
+.pc .pn{font:400 clamp(18px,2.6vw,24px)/1.2 "Secular One",Rubik,sans-serif;color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc .ps{font:800 clamp(26px,4vw,36px)/1.1 Rubik,sans-serif;font-variant-numeric:tabular-nums}
+.pc .pt{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pc.win{background:light-dark(#fff8dc,#2e2810)}
+.pc .crown{position:absolute;top:-16px;inset-inline-end:-8px;font-size:30px;line-height:1;rotate:12deg}
+.pc.wait .ps{color:var(--mute)}
+.sendbox{flex-basis:100%;display:grid;justify-items:center;gap:4px;margin-bottom:2px}
+.sendbox .btn{min-width:min(100%,360px)}
+.sendbox small{font-size:13px;color:var(--mute)}
+.sendbox .btn.nudge{animation:nudge 1s ease-in-out 3}
+@keyframes nudge{0%,100%{transform:none}30%{transform:scale(1.07)}60%{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){.sendbox .btn.nudge{animation:none}}
+.cmpsub{text-align:center;color:var(--mute);margin:0 0 12px;font-size:15px}.cmpsub:empty{display:none}
+.cmpleg{display:flex;justify-content:center;gap:16px;margin:0 0 10px;font-size:14px;font-weight:700}
+.cmpleg span{display:inline-flex;align-items:center;gap:6px}.cmpleg i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.qgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
+.qgrid li{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:6px 8px;background:var(--tile);cursor:pointer}
+.qgrid li:hover{border-color:var(--blue)}
+.qgrid .qn{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;line-height:1.25}
+.qgrid .qi{flex:none;color:var(--mute);font-weight:500;font-size:12px}
+.qgrid .qt{min-width:0;display:grid}
+.qgrid .qt b,.qgrid .qt small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qgrid .qt small{font-size:12px;font-weight:500;color:var(--mute)}
+.qgrid .mk{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;background:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.qgrid .mk.no{background:var(--tile);color:var(--bad)}
+.qgrid .mk.na{background:var(--soft);color:var(--mute);box-shadow:none}
+.shcard{text-align:start;max-width:480px;position:relative}
+.shcard .x{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);font-size:22px;line-height:1}
+.shcard .shmsg{white-space:pre-line;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:15px}
+.shcard input{width:100%;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--tile);color:var(--ink);font:inherit;font-size:14px;direction:ltr}
+.shcard .row{margin-top:12px}
+.shcard .done{display:block;text-align:center;margin-top:8px;font-weight:800;color:var(--ok);min-height:1.5em}
 .hide{display:none!important}
 
 
@@ -486,6 +539,11 @@ body[data-s=play] main{padding-bottom:16px}
    <div class="rtxt"><div class="pct" id="pct"></div>
    <h2 id="endT"></h2></div>
   </div></div>
+  <div data-v="chal cmp"><div class="chead">
+   <svg class="cup" viewBox="0 0 100 100" aria-hidden="true"><path d="M26 14h48v20c0 16-10 28-24 28S26 50 26 34z" fill="#ffc531"/><path d="M26 20H12c0 14 6 22 16 24M74 20h14c0 14-6 22-16 24" fill="none" stroke="#e3a100" stroke-width="6" stroke-linecap="round"/><path d="M44 60h12v14H44z" fill="#e3a100"/><path d="M32 74h36l4 14H28z" fill="#ffc531"/><path d="M40 22l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff" opacity=".85" transform="translate(6 2)"/></svg>
+   <h1 id="chT"></h1>
+   <p class="sub" id="chSub"></p>
+  </div></div>
   <div data-v="learn"><div class="lhead">
    <h1>לוח הכפל</h1>
    <p class="sub">לוחצים על משבצת כדי לראות את התרגיל ולשמוע אותו. לוחצים על מספר צהוב כדי לראות לוח שלם.</p>
@@ -529,6 +587,7 @@ body[data-s=play] main{padding-bottom:16px}
   <div class="endgrid">
   <div class="endl">
   <div class="row">
+   <button class="btn chb" id="chalBtn"></button>
    <button class="btn" id="again">עוד משחק</button>
    <button class="btn alt" id="retry">תרגול הטעויות</button>
    <button class="btn alt" id="endLearn">ללוח הכפל</button>
@@ -547,8 +606,26 @@ body[data-s=play] main{padding-bottom:16px}
   <div><div class="mtab" id="mtab"></div>
    <p class="legend"><span><i class="la"></i>השטח של התרגיל</span><span><i class="lm"></i>טעיתם בו לאחרונה</span><span><i class="lg"></i>כבר למדתם</span></p></div>
  </div></section>
+ <section data-v="chal"><div class="chp">
+  <p class="info" id="chInfo"></p>
+  <form id="chForm"><label for="chName">איך קוראים לך?</label><input id="chName" maxlength="20" autocomplete="nickname"><button class="btn big" type="submit">קבל את האתגר</button></form>
+  <p class="rules" id="chRules"></p>
+ </div></section>
+ <section data-v="cmp">
+  <div class="vs" id="vs"></div>
+  <p class="cmpsub" id="cmpSub"></p>
+  <div class="row" id="cmpBtns"></div>
+  <h3 class="missh">פירוט לפי שאלה</h3>
+  <p class="cmpleg" id="cmpLeg"></p>
+  <ul class="qgrid" id="qgrid"></ul>
+ </section>
 </main>
 <div class="modal hide" id="hs" role="dialog" aria-modal="true"><div class="mcard hscard"><button class="x" id="hsClose" aria-label="סגירה">×</button><div class="board" id="hsBoard"></div></div></div>
+<div class="modal hide" id="share" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="mcard shcard">
+ <button class="x" id="shClose" aria-label="סגירה">×</button>
+ <h3 id="shT"></h3><p class="shmsg" id="shMsg"></p><input id="shUrl" readonly aria-label="הקישור">
+ <div class="row"><button class="btn" id="shCopy">העתק קישור</button></div><span class="done" id="shDone" aria-live="polite"></span>
+</div></div>
 <div class="modal hide" id="howto" role="dialog" aria-modal="true" aria-labelledby="howtoT"><div class="mcard">
  <h3 id="howtoT">התקנת המשחק</h3><p>באייפון (Safari): לוחצים על כפתור השיתוף, ואז על 'הוספה למסך הבית'.</p><p>באנדרואיד (Chrome): לוחצים על התפריט ⋮, ואז על 'התקנת אפליקציה' או 'הוספה למסך הבית'.</p><p>במחשב (Chrome או Edge): לוחצים על סמל ההתקנה בצד שורת הכתובת. במק (Safari): תפריט קובץ, ואז 'הוספה ל-Dock'.</p>
  <button class="btn" id="howtoClose">הבנתי</button>
@@ -577,6 +654,14 @@ const plain=h=>{const d=document.createElement("div");d.innerHTML=h;return d.tex
 // for read-aloud: the signs as Hebrew words
 const spoken=h=>plain(h).replace(/×/g," כפול ").replace(/÷/g," חלקי ").replace(/−/g," פחות ").replace(/\+/g," ועוד ").replace(/=/g," שווה ").replace(/\s+/g," ").trim();
 const t={
+ chalBtn:"🏆 אתגר חבר",chBack:n=>"🏆 לשלוח אתגר חוזר ל"+n,chShareT:"🏆 אתגר חבר",copied:"הקישור הועתק! עכשיו אפשר להדביק ולשלוח.",
+ chNeedName:"כתבו כאן את השם שלכם, כדי שידעו מי שלח את האתגר.",chBackLine:"\nבסוף שלחו לי את התוצאה 😉",
+ chT:n=>"אתגר מ"+n+"!",chSub:(s,n,tm)=>`<b>${s}/${n}</b>`+(tm?` בזמן <b>${tm}</b>`:"")+". תצליחו לנצח?",
+ chRules:h=>"אותן שאלות ואותן תשובות, באותו סדר. 50:50 "+["אין","פעם אחת","פעמיים","שלוש פעמים"][h]+", בלי \"לשאול חבר\". החצים מותרים רק לצפייה.",
+ chBad:"הקישור הזה לא תקין, או שהוא מגרסה אחרת של המשחק.",chOld:"כדי לפתוח את הקישור הזה צריך דפדפן חדש יותר.",
+ cmpWin:n=>"הניצחון של "+n+"!",cmpTie:"תיקו!",cmpByTime:"אותו ניקוד, והזמן הכריע.",cmpSame:"אותו ניקוד ואותו זמן.",cmpSameNoT:"אותו ניקוד.",
+ cmpWaitT:"האתגר נשלח!",cmpWaitSub:"כשהחבר ישלח את התוצאה, ההשוואה תופיע כאן.",waiting:"מחכים…",
+ sendRes:n=>"שלח את התוצאה ל"+n,sendHint:n=>"כדי לספר ל"+n+" כמה קיבלת",rematch:"אתגר חוזר",resendCh:"לשלוח שוב את הקישור",replyT:"שליחת התוצאה",
  ok:"נכון!",run:n=>"רצף של "+n+"!",bad:eq=>"לא נכון. "+eq,next:"התרגיל הבא",results:"לתוצאות",
  t100:"מושלם! אלופי החשבון",t80:"כל הכבוד!",t50:"יפה מאוד, ממשיכים להתאמן",t0:"התחלה טובה, עוד סיבוב?",
  sum:(s,n,b)=>`ענית נכון על ${s} מתוך ${n} · הרצף הארוך ביותר: ${b}`,rec:" · שיא חדש!",best:p=>` · השיא שלך: ${p}%`,chose:"בחרת: ",
@@ -724,8 +809,9 @@ const mastered=f=>(boxOf(f)??0)>=3;
 function learnt(f,ok){const b=boxOf(f);ST[f.key]=ok?Math.min((b??1)+1,5):0;store.set("stats",ST)}
 function pickWeighted(list,n){return shuffle(list.map(f=>({f,k:Math.pow(Math.random(),1/weight(f))})).sort((a,b)=>b.k-a.k).slice(0,n).map(x=>x.f))}
 // the questions of a game; when the selection has fewer exercises than questions, some come back (never twice in a row)
-function buildGame(n){
- const {list}=factsFor();if(!list.length)return [];
+function buildGame(n,o=opt,not){
+ let {list}=factsFor(o);if(!list.length)return [];
+ if(not){const fresh=list.filter(f=>!not.includes(f.key));if(fresh.length>=n)list=fresh}
  let qs=pickWeighted(list,Math.min(n,list.length));
  for(let guard=0;qs.length<n&&guard<200;guard++)for(const f of pickWeighted(list,Math.min(n-qs.length,list.length))){
   if(qs.length<n&&(list.length===1||qs[qs.length-1].key!==f.key))qs.push(f)}
@@ -788,6 +874,7 @@ function show(s){
  document.querySelectorAll(".flyer").forEach(e=>e.remove());
  document.body.dataset.s=s;window.scrollTo({top:0});if(swNew)setTimeout(swReload,0);
  syncClock();
+ if(s==="home"&&location.search)history.replaceState(null,"",location.pathname+location.hash);
  if(s==="home"){renderMarquee();drawHome()}
  if(s==="learn")renderLearn();
 }
@@ -820,11 +907,14 @@ function renderMarquee(){
 }
 
 // ---- game
-function start(list){
- const n=opt.len,qs=list||buildGame(n);
+// ch: a received challenge (its own exercises and answers); re: a rematch (the challenge's settings, other exercises)
+function start(list,ch,re){
+ const o=ch?ch.set:re?re.o:opt,n=ch?ch.qs.length:re?re.n:opt.len,qs=ch?ch.qs.map(q=>q.f):list||buildGame(n,o,re&&re.not);
  if(!qs.length)return;
- S={qs,i:0,v:0,hist:[],help:{two:3},score:0,streak:0,best:0,miss:[],friend:false,fpick:null,isRetry:!!list,
-  label:selLabel(),key:selKey(),timed:opt.timer,acc:[],run:null,savedId:null};
+ S={qs,i:0,v:0,hist:[],help:{two:ch?ch.help:3},score:0,streak:0,best:0,miss:[],friend:false,fpick:null,isRetry:!!list,
+  label:selLabel(o),key:selKey(o),timed:ch?ch.timed:re?re.timed:opt.timer,acc:[],run:null,savedId:null,
+  ch:ch||null,rematch:re?re.to:null,set:{ops:o.ops.slice(),range:o.range,tables:o.tables.slice()}};
+ if(ch)ch.qs.forEach((q,i)=>S.hist[i]={choices:q.c.slice(),pick:null,rm:[]});
  $("swatch").classList.toggle("hide",!S.timed);document.body.classList.toggle("timed",S.timed);
  $("qt").textContent=qs.length;
  show("play");
@@ -903,9 +993,9 @@ function drawFb(){
  else if(h.pick!=null){const ok=h.choices[h.pick]===f.ans;cls=ok?"ok":"bad";tip=!ok;
   msg=live?(ok?t.ok+(S.streak>2?" "+t.run(S.streak):""):t.bad(eq)):(ok?t.youOk:t.youBad(eq))}
  else{fb.innerHTML="";return}
- fb.innerHTML=`<span class="msg ${cls}">${msg}</span>`+(tip?`<p class="tip">💡 <b>${t.tip}</b>${tipOf(f)}</p>`:"")+(isDone()?'<button class="btn alt" id="friendBtn"></button><button class="btn" id="nextBtn"></button>':"");
+ fb.innerHTML=`<span class="msg ${cls}">${msg}</span>`+(tip?`<p class="tip">💡 <b>${t.tip}</b>${tipOf(f)}</p>`:"")+(isDone()?(S.ch?"":'<button class="btn alt" id="friendBtn"></button>')+'<button class="btn" id="nextBtn"></button>':"");
  if(isDone()){
-  $("friendBtn").textContent=t.friend;$("friendBtn").onclick=askFriend;
+  if(!S.ch){$("friendBtn").textContent=t.friend;$("friendBtn").onclick=askFriend}
   $("nextBtn").textContent=!live?t.backNow:S.i===S.qs.length-1?t.results:t.next;
   $("nextBtn").onclick=()=>live?next():view(S.i);
  }
@@ -1080,6 +1170,7 @@ function autoNext(ms){
  S.t=setTimeout(adv,ms);
 }
 function finish(){
+ if(S.ch)return chFinish();
  const n=S.qs.length,p=Math.round(S.score/n*100);
  const key="best-"+S.key+"-"+n,prev=S.isRetry?null:store.get(key);
  const isNew=!S.isRetry&&(prev==null||p>prev);if(isNew)store.set(key,p);
@@ -1165,6 +1256,7 @@ function renderEnd(){
  m.setProperty("--m1",m1);m.setProperty("--m2",m2);
  $("endT").textContent=p===100?t.t100:p>=80?t.t80:p>=50?t.t50:t.t0;
  $("endP").textContent=t.sum(S.score,S.qs.length,S.best)+(S.isRetry?"":isNew&&prev!=null?t.rec:prev!=null?t.best(prev):"");
+ $("chalBtn").classList.toggle("hide",S.isRetry);$("chalBtn").textContent=S.rematch?t.chBack(S.rematch):t.chalBtn;
  $("retry").classList.toggle("hide",!S.miss.length);$("missH").classList.toggle("hide",!S.miss.length);
  // time, name form and high-score table (practice-my-mistakes games are not ranked)
  const st=S.stats;$("stats").classList.toggle("hide",!st);
@@ -1186,6 +1278,177 @@ function confetti(){
   e.style.animationDuration=(2.2+Math.random()*1.8)+"s";e.style.animationDelay=(Math.random()*.6)+"s";e.style.transform=`rotate(${Math.random()*360}deg)`;box.appendChild(e)}
  document.body.appendChild(box);setTimeout(()=>box.remove(),4800);
 }
+// the math quiz's part of the challenge: settings (operations, range, tables as bit masks), and each question as
+// its exercise (operation, a, b) with the 4 answers in screen order; the right one is the exercise's answer
+const CHG={
+ max:()=>40,
+ setOf:S=>S.set,
+ encSet:(w,s)=>{w.u8(OPS.reduce((m,o,i)=>s.ops.includes(o)?m|1<<i:m,0));w.u8(RANGES.indexOf(s.range));w.uv(TB.reduce((m,n,i)=>s.tables.includes(n)?m|1<<i:m,0))},
+ decSet:r=>{const om=r.u8(),rg=RANGES[r.u8()],tm=r.uv(),s={ops:OPS.filter((o,i)=>om>>i&1),range:rg,tables:TB.filter((n,i)=>tm>>i&1)};
+  if(!s.ops.length||!rg||!s.tables.length)throw 0;return s},
+ qOf:(S,i)=>({f:S.qs[i],c:S.hist[i].choices.slice()}),
+ encQ:(w,q)=>{w.u8(OPS.indexOf(q.f.op));w.uv(q.f.a);w.uv(q.f.b);q.c.forEach(v=>w.uv(v))},
+ decQ:r=>{const op=OPS[r.u8()],a=r.uv(),b=r.uv(),c=[r.uv(),r.uv(),r.uv(),r.uv()];if(!op)return null;
+  const f=F(op,a,b);if(!Number.isInteger(f.ans)||f.ans<0||new Set(c).size<4||!c.includes(f.ans))return null;return {f,c}},
+ right:(h,i)=>h.choices[h.pick]===S.qs[i].ans,
+ info:ch=>selLabel(ch.set)+" · "+ch.qs.length+" תרגילים"+(ch.timed?" · עם שעון":""),
+ plain:q=>full(q.f),
+ cell:q=>`<span class="qt"><b dir="ltr">${esc(full(q.f))}</b></span>`,
+ say:q=>speak([[sayEx(q.f)+t.equals+q.f.ans,true]]),
+ sayHe:x=>speak([[x,false]]),
+ chMsg:(s,n,tm)=>`פתרתי ${s}/${n} תרגילים בחידון חשבון`+(tm?` בזמן ${tm}`:"")+". נראה אותך!",
+ replyMsg:(a,s,n,tm)=>`סיימתי את האתגר של ${a} בחידון חשבון: ${s}/${n}`+(tm?` בזמן ${tm}`:"")+".",
+ // rematch: the same settings and number of questions, other exercises when there are enough
+ rematch:(ch,to)=>start(null,null,{o:ch.set,n:ch.qs.length,timed:ch.timed,to,not:ch.qs.map(q=>q.f.key)})
+};
+// ---- challenge a friend by link (as in the flags quiz): the whole game travels in the link (?c=, a reply in ?r=), no server.
+// Bytes: [0x21 challenge | 0x22 reply] [timer] [50:50 count] [4-byte id] [n] · the game's settings · n questions (CHG.encQ)
+// · per player: right/wrong, 1 bit each · total time in ms + 1 (0 = no timer) · name. Numbers are varints, texts are
+// length + UTF-8. Then a first byte 0 (as is) or 1 (deflate-raw, when shorter), and base64url.
+// Each device keeps the challenges it made or played ("ch"), so an opened link is never played twice.
+const b64e=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const b64d=x=>Uint8Array.from(atob(x.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+const idHex=id=>id.map(x=>x.toString(16).padStart(2,"0")).join("");
+function BW(){const o=[],w={o,u8:v=>{o.push(v&255)},uv:v=>{v=Math.max(0,Math.floor(v));do{const b=v%128;v=Math.floor(v/128);o.push(v?b|128:b)}while(v)},
+ str:x=>{const b=new TextEncoder().encode(String(x));w.uv(b.length);for(const c of b)o.push(c)}};return w}
+function BR(u){let i=0;const r={u8:()=>{if(i>=u.length)throw 0;return u[i++]},uv:()=>{let v=0,m=1,b;do{b=r.u8();v+=(b&127)*m;m*=128}while(b&128&&m<2**49);return v},
+ str:()=>{const n=r.uv();if(i+n>u.length)throw 0;const s=new TextDecoder().decode(u.subarray(i,i+n));i+=n;return s}};return r}
+const zip=async(u,on)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new (on?CompressionStream:DecompressionStream)("deflate-raw"))).arrayBuffer());
+async function pack(u){let z=null;if(window.CompressionStream)try{z=await zip(u,1)}catch(e){}
+ const out=z&&z.length<u.length?[1,z]:[0,u],all=new Uint8Array(out[1].length+1);all[0]=out[0];all.set(out[1],1);return b64e(all)}
+async function unpack(s){const u=b64d(s);if(u[0]===0)return u.subarray(1);if(u[0]===1){if(!window.DecompressionStream)throw"old";return zip(u.subarray(1),0)}throw 0}
+const cutName=n=>{let x=[...String(n)];while(new TextEncoder().encode(x.join("")).length>60)x.pop();return x.join("")};
+async function chEncode(ch){
+ const w=BW(),n=ch.qs.length;w.u8(ch.b?0x22:0x21);w.u8(ch.timed?1:0);w.u8(ch.help);ch.id.forEach(v=>w.u8(v));w.uv(n);
+ CHG.encSet(w,ch.set);ch.qs.forEach(q=>CHG.encQ(w,q));
+ const pl=p=>{for(let k=0;k<n;k+=8){let v=0;for(let j=0;j<8&&k+j<n;j++)if(p.r[k+j])v|=1<<j;w.u8(v)}w.uv(p.t==null?0:p.t+1);w.str(cutName(p.n))};
+ pl(ch.a);if(ch.b)pl(ch.b);
+ return pack(Uint8Array.from(w.o));
+}
+async function chDecode(str){
+ try{
+  const r=BR(await unpack(str)),ty=r.u8();if(ty!==0x21&&ty!==0x22)return null;
+  const timed=!!(r.u8()&1),help=r.u8(),id=[r.u8(),r.u8(),r.u8(),r.u8()],n=r.uv();if(!n||n>200||help>3)return null;
+  const set=CHG.decSet(r),qs=[];for(let k=0;k<n;k++){const q=CHG.decQ(r,set);if(!q)return null;qs.push(q)}
+  const pl=()=>{const rr=[];for(let k=0;k<n;k+=8){const v=r.u8();for(let j=0;j<8&&k+j<n;j++)rr.push(!!(v>>j&1))}
+   const tm=r.uv();return {r:rr,s:rr.filter(Boolean).length,t:tm?tm-1:null,n:r.str().trim()||"?"}};
+  const a=pl(),b=ty===0x22?pl():null;
+  return {timed,help,id,idh:idHex(id),set,qs,a,b};
+ }catch(e){return e==="old"?"old":null}
+}
+const chRecs=()=>store.get("ch")||{};
+async function chSave(ch,role){
+ const code=await chEncode(ch),r=chRecs(),old=r[ch.idh];r[ch.idh]={role:old?old.role:role,code,at:Date.now()};
+ Object.keys(r).sort((x,y)=>r[y].at-r[x].at).slice(40).forEach(k=>delete r[k]);store.set("ch",r);
+}
+const chUrl=(code,k)=>location.origin+location.pathname+"?"+k+"="+code;
+// times with tenths, so a win on time is visible (1:23.4)
+const fmtClockT=ms=>{const d=Math.floor(ms/100);return Math.floor(d/600)+":"+String(Math.floor(d/10)%60).padStart(2,"0")+"."+d%10};
+const tmOf=p=>p.t!=null?fmtClockT(p.t):"";
+let CH=null,CHROLE=null;
+const hasLink=()=>/[?&][cr]=/.test(location.search);
+// a link on load: a reply shows the comparison; a challenge already played (or sent) here shows its result; otherwise the invitation
+async function openLink(){
+ const q=new URLSearchParams(location.search),code=q.get("r")||q.get("c");if(!code)return false;
+ const ch=await chDecode(code);
+ if(!ch||ch==="old"){history.replaceState(null,"",location.pathname);setTimeout(()=>toast(ch==="old"?t.chOld:t.chBad),0);return false}
+ const rec=chRecs()[ch.idh],known=rec&&await chDecode(rec.code);
+ if(ch.b){await chSave(ch,"A");CH=ch;CHROLE=rec?rec.role:"A"}
+ else if(known&&known!=="old"){CH=known;CHROLE=rec.role}
+ else{CH=ch;CHROLE=null;show("chal");renderChal();return true}
+ showCmp();return true;
+}
+function renderChal(){
+ const a=CH.a,n=CH.qs.length;
+ $("chT").textContent=t.chT(a.n);
+ $("chSub").innerHTML=t.chSub(a.s,n,tmOf(a));
+ $("chInfo").textContent=CHG.info(CH);$("chRules").textContent=t.chRules(CH.help);
+ if(!$("chName").value)$("chName").value=store.get("name")||"";
+}
+// the friend's game is over: both results go into the record, then the comparison;
+// the share sheet opens by itself after 2 seconds, with the result in the message
+async function chFinish(){
+ const ch=S.ch,st=S.timed?timeStats():null;
+ ch.b={n:ch.me,r:S.hist.map((h,i)=>CHG.right(h,i)),s:S.score,t:st?Math.round(st.total):null};
+ await chSave(ch,"B");CH=ch;CHROLE="B";
+ showCmp();
+ setTimeout(()=>{if(CH===ch&&screen()==="cmp"&&$("share").classList.contains("hide"))sendResult(true)},2000);
+}
+// by score, on equal score by the shorter time; -1 is a tie
+function chWinner(a,b){if(a.s!==b.s)return a.s>b.s?0:1;if(a.t!=null&&b.t!=null&&a.t!==b.t)return a.t<b.t?0:1;return -1}
+function showCmp(){
+ show("cmp");renderCmp();
+ if(!CH.b)return;const w=chWinner(CH.a,CH.b);
+ if(w!==-1){confetti();play("end")}
+ if(opt.tts){const n=CH.qs.length;CHG.sayHe($("chT").textContent+" "+CH.a.n+": "+CH.a.s+" מתוך "+n+". "+CH.b.n+": "+CH.b.s+" מתוך "+n+".")}
+}
+function renderCmp(){
+ const ch=CH,n=ch.qs.length,a=ch.a,b=ch.b,w=b?chWinner(a,b):null;
+ $("chT").textContent=!b?t.cmpWaitT:w===-1?t.cmpTie:t.cmpWin(w?b.n:a.n);
+ $("chSub").textContent=CHG.info(ch);
+ const card=(p,cls,win)=>p?`<div class="pc ${cls}${win?" win":""}">${win?'<span class="crown" aria-hidden="true">🏆</span>':""}<div class="pn">${esc(p.n)}</div><div class="ps">${p.s}/${n}</div><div class="pt">זמן: ${p.t==null?"—":fmtClockT(p.t)}</div></div>`
+  :`<div class="pc ${cls} wait"><div class="pn">?</div><div class="ps">${t.waiting}</div><div class="pt">&nbsp;</div></div>`;
+ $("vs").innerHTML=card(a,"pa",w===0)+'<span class="vsx">VS</span>'+card(b,"pb",w===1);
+ $("cmpSub").textContent=!b?t.cmpWaitSub:a.s!==b.s?"":w!==-1?t.cmpByTime:a.t!=null&&b.t!=null?t.cmpSame:t.cmpSameNoT;
+ $("cmpBtns").innerHTML=(!b?`<button class="btn chb" data-ch="resend">${t.resendCh}</button>`:"")+
+  (b&&CHROLE==="B"?`<div class="sendbox"><button class="btn big" data-ch="send"></button><small></small></div>`:"")+
+  (b?`<button class="btn${CHROLE==="B"?" alt":""}" data-ch="rematch">${t.rematch}</button>`:"")+`<button class="btn alt" data-ch="home">ראשי</button>`;
+ const sb=$("cmpBtns").querySelector('[data-ch="send"]');if(sb){sb.textContent=t.sendRes(a.n);sb.nextElementSibling.textContent=t.sendHint(a.n)}
+ $("cmpLeg").innerHTML=`<span style="--c:var(--pa)"><i></i>${esc(a.n)}</span>`+(b?`<span style="--c:var(--pb)"><i></i>${esc(b.n)}</span>`:"");
+ const mk=(p,i,col)=>{const s=document.createElement("span");s.style.setProperty("--c",col);
+  if(!p){s.className="mk na";s.textContent="?"}else{s.className="mk"+(p.r[i]?"":" no");s.textContent=p.r[i]?"✓":"✗"}return s};
+ const ul=$("qgrid");ul.innerHTML="";
+ ch.qs.forEach((q,i)=>{const li=document.createElement("li");li.dataset.qi=i;li.tabIndex=0;li.setAttribute("role","button");
+  li.title=CHG.plain(q)+"\n"+a.n+": "+(a.r[i]?"✓":"✗")+(b?"\n"+b.n+": "+(b.r[i]?"✓":"✗"):"");
+  const x=document.createElement("span");x.className="qn";x.innerHTML=`<span class="qi">${i+1}.</span>`+CHG.cell(q);
+  li.append(x,mk(a,i,"var(--pa)"),mk(b,i,"var(--pb)"));ul.appendChild(li)});
+}
+// phones share through the system sheet (WhatsApp and so on); computers get a box with "copy link".
+// (auto: opened without a tap; when the browser refuses, no box opens and the caller is told "blocked")
+async function shareLink(title,msg,url,auto){
+ if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title:document.title,text:msg,url});return"shared"}catch(e){if(e&&e.name==="AbortError")return"aborted";if(auto)return"blocked"}}
+ $("shT").textContent=title;$("shMsg").textContent=msg;$("shUrl").value=url;$("shDone").textContent="";
+ $("share").classList.remove("hide");$("shCopy").focus();return"box";
+}
+const outcome=w=>w<0?"תיקו!":w?"ניצחתי! 🏆":"הפסדתי, הפעם 😅";
+// the friend's result, in the message text itself (score, time, won / lost / tie), then the reply link.
+// Opened by itself after the game; if the browser blocks that, the big "send" button bounces instead.
+async function sendResult(auto){
+ const a=CH.a,b=CH.b,w=chWinner(a,b),url=chUrl(await chEncode(CH),"r");
+ const r=await shareLink(t.replyT,CHG.replyMsg(a.n,b.s,CH.qs.length,tmOf(b),CH)+" "+outcome(w===-1?-1:w),url,auto);
+ const sb=$("cmpBtns").querySelector('[data-ch="send"]');
+ if(r==="blocked"&&sb){sb.classList.remove("nudge");void sb.offsetWidth;sb.classList.add("nudge");sb.focus({preventScroll:true})}
+}
+async function makeChallenge(){
+ const name=$("pname").value.trim().slice(0,20)||store.get("name")||"";
+ if(!name){$("saveF").classList.remove("hide");$("hsMsg").textContent=t.chNeedName;$("pname").focus();return}
+ store.set("name",name);
+ if(!S.chMade){
+  const idx=S.hist.map((h,i)=>i).filter(i=>S.hist[i]&&S.hist[i].pick!=null).slice(0,CHG.max(S)),st=S.timed;
+  const ch={timed:S.timed,help:3,id:[...crypto.getRandomValues(new Uint8Array(4))],set:CHG.setOf(S),qs:idx.map(i=>CHG.qOf(S,i)),
+   a:{n:name,r:idx.map(i=>CHG.right(S.hist[i],i)),t:st?Math.round(idx.reduce((x,i)=>x+(S.acc[i]||0),0)):null}};
+  ch.a.s=ch.a.r.filter(Boolean).length;ch.idh=idHex(ch.id);
+  await chSave(ch,"A");S.chMade={code:await chEncode(ch),ch};
+ }
+ const ch=S.chMade.ch;
+ shareLink(t.chShareT,CHG.chMsg(ch.a.s,ch.qs.length,tmOf(ch.a),ch)+t.chBackLine,chUrl(S.chMade.code,"c"));
+}
+$("chalBtn").onclick=makeChallenge;
+$("chForm").addEventListener("submit",e=>{e.preventDefault();const v=$("chName").value.trim().slice(0,20);if(v)store.set("name",v);CH.me=v||t.anon;start(null,CH)});
+$("cmpBtns").addEventListener("click",async e=>{const k=e.target.closest("[data-ch]");if(!k)return;const n=CH.qs.length;
+ if(k.dataset.ch==="send")sendResult(false);
+ else if(k.dataset.ch==="resend")shareLink(t.chShareT,CHG.chMsg(CH.a.s,n,tmOf(CH.a),CH)+t.chBackLine,chUrl(await chEncode({...CH,b:null}),"c"));
+ else if(k.dataset.ch==="rematch")CHG.rematch(CH,CHROLE==="B"?CH.a.n:CH.b.n);
+ else show("home")});
+$("qgrid").addEventListener("click",e=>{const li=e.target.closest("li[data-qi]");if(li&&CH)CHG.say(CH.qs[+li.dataset.qi])});
+$("qgrid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("li[data-qi]")){e.preventDefault();e.target.click()}});
+$("shCopy").onclick=async()=>{const txt=$("shMsg").textContent+"\n"+$("shUrl").value;let ok=false;
+ try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ if(!ok){$("shUrl").select();try{ok=document.execCommand("copy")}catch(e){}}
+ $("shDone").textContent=ok?t.copied:""};
+const closeShare=()=>$("share").classList.add("hide");$("shClose").onclick=closeShare;
+$("share").addEventListener("click",e=>{if(e.target.id==="share")closeShare()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("share").classList.contains("hide"))closeShare()});
 
 // ---- learn: the interactive multiplication table. A cell shows its exercise with a tip and reads it aloud;
 // a yellow number shows its whole table. Cells missed lately have a red frame, learned ones a green dot.
@@ -1260,7 +1523,7 @@ document.addEventListener("keydown",e=>{
  else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();e.key==="ArrowRight"?goPrev():goFwd()}
 });
 
-show("home");
+if(hasLink())openLink().then(ok=>{if(!ok)show("home")});else show("home");
 // installable app: offline cache + install button
 let deferred=null;
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
